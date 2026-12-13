@@ -146,6 +146,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus
 .wall.b{place-items:start center;padding-top:24px}
 .wall.b svg{width:86%;height:auto}
 .fwrap .facade,.roof,.base{backface-visibility:hidden}
+.roof.lt2{position:absolute;top:0;left:0;width:100%;pointer-events:none}
 .roof.back{position:absolute;top:0;left:0;width:100%;transform:translateZ(-140px) rotateY(180deg)}
 .rs{position:absolute;top:0;left:0;height:140px;transform-origin:0 0;background:var(--cream);border:3px solid var(--blue);background-image:repeating-linear-gradient(90deg,transparent 0 22px,color-mix(in srgb,var(--blue) 30%,transparent) 22px 24px)}
 .roof{display:block;width:100%;height:auto;margin-bottom:-3px}
@@ -157,7 +158,8 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus
 .cell{background:none;border:0;padding:0;display:block;width:100%;transition:transform .2s}
 .cell:hover{transform:rotate(-1.5deg) scale(1.03)}
 .cell svg{display:block;width:100%;height:auto}
-.cell svg{animation:breathe 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.45s);transform-origin:50% 90%}
+.cell .br{display:block;position:relative;animation:breathe 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.45s);transform-origin:50% 90%}
+.cell svg.lt{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 @keyframes breathe{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.035) rotate(-.6deg)}}
 .cell.today{animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-5px)}}
@@ -175,6 +177,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus
   <div class="bwrap" id="bwrap">
    <div class="b3d" id="b3d">
     <svg class="roof" id="roof" viewBox="0 0 400 170" aria-hidden="true"></svg>
+    <svg class="roof lt2" id="roofL" viewBox="0 0 400 170" aria-hidden="true"></svg>
     <svg class="roof back" id="roofB" viewBox="0 0 400 170" aria-hidden="true"></svg>
     <div class="rs" id="rsL" aria-hidden="true"></div><div class="rs" id="rsR" aria-hidden="true"></div>
     <div class="fwrap"><div class="wall l" id="wallL" aria-hidden="true"></div><div class="wall r" id="wallR" aria-hidden="true"></div><div class="wall b" id="wallB" aria-hidden="true"></div><div class="facade" id="facade"></div></div>
@@ -494,19 +497,19 @@ function cellSVG(i){
  if(v===1)fr=ink(`<path d="M15 18h110v12H15z" fill="${C}"/><path d="M25 30h90v110H25z"/><path d="M17 140h106v9H17z" fill="${C}"/><path d="M24 149v8h10v-8M106 149v8h10v-8"/>`,2.6);
  if(v===2)fr=ink(`<path d="M25 30h90v110H25z"/><path d="M18 28h104"/>${o?`<path d="M25 30q16 44 5 74M115 30q-16 44-5 74M24 80l10 4M116 80l-10 4"/>`:''}<path d="M17 140h106v9H17z" fill="${C}"/>`,2.6);
  if(v===3)fr=ink(`<path d="M32 30h76v110H32z"/>${o?`<path d="M32 30L10 38V132L32 140zM108 30L130 38V132L108 140z" fill="${C}"/><path d="M14 60l14-4M14 110l14 4M126 60l-14-4M126 110l-14 4"/>`:''}<path d="M24 140h92v9H24z" fill="${C}"/>`,2.6);
- const oval=ink(`<ellipse cx="70" cy="${v===1?24:18}" rx="15" ry="9" fill="${C}"/>`,2)+`<text x="70" y="${v===1?25:19}" text-anchor="middle" dominant-baseline="central" style="font:15px var(--hand);fill:var(--blue)">${d}</text>`;
+ const oval=ink(`<ellipse cx="70" cy="15" rx="19" ry="12" fill="${C}"/>`,2)+`<text x="70" y="16" text-anchor="middle" dominant-baseline="central" style="font:19px var(--hand);fill:var(--blue)">${d}</text>`;
  const star=S.done[d]?ink(`<path d="M120 6l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="${Y}"/>`,1.6):'';
  const back=`<rect x="${v===3?32:25}" y="${v===0?40:30}" width="${v===3?76:90}" height="${v===0?100:110}" fill="#fff"/>`;
- const pts=[];const L=8,T=34,Rr=132,Bt=154;
+ const pts=[];const L=8,T=38,Rr=132,Bt=154;
  for(let q=0;q<=6;q++)pts.push([L+(Rr-L)*q/6,T+Math.sin(q)*2]);for(let q=1;q<=6;q++)pts.push([Rr+Math.sin(q)*2,T+(Bt-T)*q/6]);
  for(let q=1;q<=6;q++)pts.push([Rr-(Rr-L)*q/6,Bt+Math.sin(q)*2]);for(let q=1;q<6;q++)pts.push([L+Math.sin(q)*2,Bt-(Bt-T)*q/6]);
  const lc=[Y,K,G,'#8fb4ff'];
  const lights=`<path d="M${pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}Z" fill="none" stroke="${B}" stroke-width=".9" opacity=".7"/>`+pts.map((p,q)=>`<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="3.4" ry="4.6" fill="${lc[(q+i)%4]}" stroke="${B}" stroke-width="1" class="${q%2?'tw':'tw2'}"/>`).join('');
- return `<svg viewBox="0 0 140 162" style="overflow:visible">${back}${lights}${inside}${fr}${oval}${star}</svg>`;
+ return `<span class="br"><svg viewBox="0 0 140 162">${back}${inside}${fr}${oval}${star}</svg><svg class="lt" viewBox="0 0 140 162" aria-hidden="true">${lights}</svg></span>`;
 }
 function renderBuild(){
  const roofBulbs=(()=>{let b='';const lc=[Y,K,G,'#8fb4ff'];for(let q=1;q<20;q++){const t=q/20,x=t<.5?24+(200-24)*t*2:200+(376-200)*(t-.5)*2,y=t<.5?168-(138)*t*2:30+138*(t-.5)*2;b+=`<ellipse cx="${x.toFixed(1)}" cy="${(y+9).toFixed(1)}" rx="4.5" ry="6.5" fill="${lc[q%4]}" stroke="${B}" stroke-width="1.4" class="${q%2?'tw':'tw2'}"/>`}return b})();
- $('roof').innerHTML=ink(`<path d="M24 168 L200 30 L376 168 Z" fill="${C}"/><path d="M200 30c-20-24-50-14-40 4c9 12 29 1 40-4M200 30c20-24 50-14 40 4c-9 12-29 1-40-4M200 30l-9 24M200 30l10 23"/>`,2.8)+`<text x="200" y="112" text-anchor="middle" style="font:25px var(--hand);fill:var(--blue)">20 días para</text><text x="200" y="142" text-anchor="middle" style="font:25px var(--hand);fill:var(--blue)">cerrar el 2026</text>`+roofBulbs;
+ $('roof').innerHTML=ink(`<path d="M24 168 L200 30 L376 168 Z" fill="${C}"/><path d="M200 30c-20-24-50-14-40 4c9 12 29 1 40-4M200 30c20-24 50-14 40 4c-9 12-29 1-40-4M200 30l-9 24M200 30l10 23"/>`,2.8)+`<text x="200" y="112" text-anchor="middle" style="font:25px var(--hand);fill:var(--blue)">20 días para</text><text x="200" y="142" text-anchor="middle" style="font:25px var(--hand);fill:var(--blue)">cerrar el 2026</text>`; $('roofL').innerHTML=roofBulbs;
  const fl=(x,y,r=5)=>`<path d="M${x-r} ${y}h${2*r}M${x} ${y-r}v${2*r}M${x-r*.7} ${y-r*.7}l${1.4*r} ${1.4*r}M${x+r*.7} ${y-r*.7}l${-1.4*r} ${1.4*r}" stroke-width="1.6"/>`;
  const sta=(x,y,r=8,f)=>{let d='';for(let q=0;q<10;q++){const a=-Math.PI/2+q*Math.PI/5,rr=q%2?r*.42:r;d+=(q?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="${f||'none'}" stroke-width="1.6"/>`};
  let bulbs='';for(let q=0;q<9;q++){const t=(q+.5)/9,x=10+280*t,y=30+4*60*t*(1-t);bulbs+=`<ellipse cx="${x.toFixed(1)}" cy="${(y+9).toFixed(1)}" rx="5" ry="8" fill="${[Y,K,G][q%3]}" stroke-width="1.6"/>`}
