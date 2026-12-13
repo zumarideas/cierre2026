@@ -9,15 +9,16 @@
 <title>20 días para cerrar el 2026</title>
 <meta name="claude:search" content="Calendario de adviento para cerrar el año, del 13 de diciembre al 1 de enero, con 20 lugares navideños de Nueva York. Empieza con un mapa de metro dibujado a mano; cada día se abre una ventana con el dibujo del lugar, un reto, algo que agradecer y una nota para ti, y lo escrito se guarda en un frasco de gracias. Estilo de crayón azul sobre crema y fondo rosado, como un edificio de ventanas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Caveat:wght@500&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--pink:#f3c6d2;--cream:#fbf4e4;--blue:#3653b8;--ink:#26326e;--yel:#ffe27a;--soft:#6b6f9a}
+:root{color-scheme:light;--pink:#f3c6d2;--cream:#fbf4e4;--blue:#3653b8;--ink:#26326e;--yel:#ffe27a;--soft:#6b6f9a;--acc:#f7a8c0;--green:#a9dcc0;--ghost:.45;--hand:"Gochi Hand",cursive;--sw:6;--rest:-20deg}
+svg [stroke="#3653b8"]{stroke:var(--blue)}svg [fill="#3653b8"]{fill:var(--blue)}svg [fill="#fbf4e4"]{fill:var(--cream)}svg [fill="#ffe27a"]{fill:var(--yel)}svg [fill="#f7a8c0"]{fill:var(--acc)}svg [fill="#a9dcc0"]{fill:var(--green)}.ghost{opacity:var(--ghost)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--pink);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.hw{font-family:"Gochi Hand",cursive;font-weight:400;line-height:1.1;margin:0;color:var(--blue)}
+h1,h2,.hw{font-family:var(--hand);font-weight:400;line-height:1.1;margin:0;color:var(--blue)}
 button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.btn{background:var(--cream);color:var(--blue);border:2.5px solid var(--blue);border-radius:14px 18px 12px 16px;padding:10px 18px;min-height:44px;font:20px "Gochi Hand",cursive;box-shadow:2px 3px 0 var(--blue)}
+.btn{background:var(--cream);color:var(--blue);border:2.5px solid var(--blue);border-radius:14px 18px 12px 16px;padding:10px 18px;min-height:44px;font:20px var(--hand);box-shadow:2px 3px 0 var(--blue)}
 .btn.main{background:var(--yel)}
 .ghost [fill]{fill:none}
 [hidden]{display:none!important}
@@ -40,10 +41,10 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus
 <style>
 #intro h1{font-size:clamp(40px,9vw,64px);text-align:center}
 .metro{display:block;width:100%;max-width:460px;margin:14px auto 0}
-.metro text{font:15px "Gochi Hand",cursive;fill:var(--blue);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.metro text{font:15px var(--hand);fill:var(--blue);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .next{text-align:center;margin:6px 0 14px}
 .next small{display:block;color:var(--soft);font-weight:700}
-.next b{font:400 clamp(30px,7vw,40px) "Gochi Hand",cursive;color:var(--blue)}
+.next b{font:400 clamp(30px,7vw,40px) var(--hand);color:var(--blue)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 </style>
 <section class="view" id="intro">
@@ -74,7 +75,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus
 .win.open .sh.l{transform:rotateY(-180deg)}.win.open .sh.r{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--cream)}
 .face svg{position:absolute;inset:0;width:100%;height:100%}
-.back{transform:rotateY(180deg);padding:9% 9%;display:flex;flex-direction:column;justify-content:center;gap:4px;font:clamp(15px,4vw,22px)/1.12 "Gochi Hand",cursive;color:var(--blue);text-transform:uppercase;letter-spacing:.02em;overflow:hidden}
+.back{transform:rotateY(180deg);padding:9% 9%;display:flex;flex-direction:column;justify-content:center;gap:4px;font:clamp(15px,4vw,22px)/1.12 var(--hand);color:var(--blue);text-transform:uppercase;letter-spacing:.02em;overflow:hidden}
 .back small{text-transform:none;font-size:.78em;opacity:.75}
 .back span{position:relative}
 .hint{text-align:center;color:var(--soft);font-weight:700;font-size:14px;margin:6px 0 0}
@@ -90,19 +91,19 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus
       <div class="sh l" id="shL"><div class="face front" id="fL"></div><div class="face back" id="bL"></div></div>
       <div class="sh r" id="shR"><div class="face front" id="fR"></div><div class="face back" id="bR"></div></div>
     </div>
-    <svg class="sill" id="sill" viewBox="0 0 400 34" aria-hidden="true"></svg>
+    <svg class="sill" id="sill" viewBox="0 0 400 60" aria-hidden="true" style="margin-top:calc(-30 / 400 * 100%);position:relative;z-index:3"></svg>
     <p class="hint" id="hint">arrastra las hojas o toca la ventana para abrirla</p>
   </div>
 
   <style>
   .det{max-width:620px;margin:18px auto 0;background:var(--cream);border:2.5px solid var(--blue);border-radius:20px 26px 18px 24px;padding:18px 18px 20px;display:grid;gap:14px;box-shadow:3px 4px 0 var(--blue)}
-  .blk h3{margin:0 0 2px;font:400 22px "Gochi Hand",cursive;color:var(--blue)}
+  .blk h3{margin:0 0 2px;font:400 22px var(--hand);color:var(--blue)}
   .blk p{margin:0;font-size:17px;font-weight:700}
   textarea{width:100%;min-height:86px;font:16px/1.45 Nunito,sans-serif;border:2px solid var(--blue);border-radius:14px;padding:10px 12px;background:#fff;color:var(--ink);resize:vertical}
-  .check{display:flex;align-items:center;gap:10px;font:400 22px "Gochi Hand",cursive;color:var(--blue);min-height:44px;cursor:pointer}
+  .check{display:flex;align-items:center;gap:10px;font:400 22px var(--hand);color:var(--blue);min-height:44px;cursor:pointer}
   .check input{width:24px;height:24px;accent-color:var(--blue)}
   .foryou{background:var(--yel);border:2px dashed var(--blue);border-radius:16px;padding:12px 14px;transform:rotate(-.7deg)}
-  .foryou p{font:400 25px/1.2 "Gochi Hand",cursive;color:var(--blue)}
+  .foryou p{font:400 25px/1.2 var(--hand);color:var(--blue)}
   .safe{background:#fff;border:2px solid var(--blue);border-radius:14px;padding:10px 14px;font-size:15px}
   .safe ul{margin:6px 0 0;padding-left:20px}
   .wish{background:#fff;border-radius:14px;padding:10px 14px;font-style:italic;border:2px dashed var(--blue)}
@@ -124,9 +125,31 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus
 </section>
 
 <style>
-.bwrap{max-width:720px;margin:0 auto}
+.bwrap{max-width:720px;margin:0 auto;padding:0 7% 0 3%;perspective:2600px;perspective-origin:50% 25%;touch-action:pan-y}
+.b3d{position:relative;transform-style:preserve-3d;animation:sway 8s ease-in-out infinite}
+.b3d.intro .facade{pointer-events:none}
+.b3d.intro{animation:turn 3.2s cubic-bezier(.55,0,.35,1)}
+.b3d.drag{animation:none;transform:rotateY(calc(var(--rest) + var(--ry,0deg)));transition:transform .5s}
+.b3d.drag.hold{transition:none}
+@keyframes turn{0%{transform:rotateY(var(--rest))}100%{transform:rotateY(calc(var(--rest) + 360deg))}}
+@keyframes sway{0%,100%{transform:rotateY(calc(var(--rest) - var(--sw)*1deg))}50%{transform:rotateY(calc(var(--rest) + var(--sw)*1deg))}}
+.tw{animation:tw 2.4s ease-in-out infinite}.tw2{animation:tw 2.4s ease-in-out 1.2s infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+.fwrap{position:relative;margin:0 6%;transform-style:preserve-3d}
+.fwrap .facade{margin:0}
+.wall{position:absolute;top:0;bottom:0;width:140px;background:var(--cream);border:3px solid var(--blue);background-image:repeating-linear-gradient(180deg,transparent 0 46px,color-mix(in srgb,var(--blue) 25%,transparent) 46px 48px)}
+.wall.l{left:0;transform-origin:0 50%;transform:rotateY(90deg)}
+.wall.r{right:0;transform-origin:100% 50%;transform:rotateY(-90deg)}
+.wall.b{left:0;right:0;width:auto;transform:translateZ(-140px) rotateY(180deg);backface-visibility:hidden;display:grid;place-items:center}
+.wall svg{display:block;width:100%;height:100%}
+.wall.b{place-items:start center;padding-top:24px}
+.wall.b svg{width:86%;height:auto}
+.fwrap .facade,.roof,.base{backface-visibility:hidden}
+.roof.back{position:absolute;top:0;left:0;width:100%;transform:translateZ(-140px) rotateY(180deg)}
+.rs{position:absolute;top:0;left:0;height:140px;transform-origin:0 0;background:var(--cream);border:3px solid var(--blue);background-image:repeating-linear-gradient(90deg,transparent 0 22px,color-mix(in srgb,var(--blue) 30%,transparent) 22px 24px)}
 .roof{display:block;width:100%;height:auto;margin-bottom:-3px}
 .facade{background:var(--cream);border-left:3px solid var(--blue);border-right:3px solid var(--blue);margin:0 6%;padding:18px 4% 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 6%;position:relative}
+@media(max-width:700px){#pg{max-height:42vh}}
 @media(min-width:760px){.facade{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 3%}}
 .facade::before,.facade::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:var(--blue);opacity:.35}
 .facade::before{left:6px}.facade::after{right:6px}
@@ -139,18 +162,23 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .base{display:block;width:100%;height:auto;margin-top:-3px}
 .prog{text-align:center;margin:12px 0 0}
-.prog b{font:400 24px "Gochi Hand",cursive;color:var(--blue)}
+.prog b{font:400 24px var(--hand);color:var(--blue)}
 .bar{max-width:320px;height:14px;margin:6px auto 0;border:2.5px solid var(--blue);border-radius:99px;background:var(--cream);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--yel);transition:width .6s}
 </style>
 <section class="view" id="build" hidden>
   <div class="dtop"><button class="btn" id="toMetro2">metro</button><button class="btn" id="toJar3">mi frasco</button><button class="btn main" id="goToday2">ventana de hoy</button></div>
   <div class="prog" aria-live="polite"><b id="progTxt"></b><div class="bar"><i id="progBar"></i></div></div>
-  <div class="bwrap">
+  <div class="bwrap" id="bwrap">
+   <div class="b3d" id="b3d">
     <svg class="roof" id="roof" viewBox="0 0 400 170" aria-hidden="true"></svg>
-    <div class="facade" id="facade"></div>
+    <svg class="roof back" id="roofB" viewBox="0 0 400 170" aria-hidden="true"></svg>
+    <div class="rs" id="rsL" aria-hidden="true"></div><div class="rs" id="rsR" aria-hidden="true"></div>
+    <div class="fwrap"><div class="wall l" id="wallL" aria-hidden="true"></div><div class="wall r" id="wallR" aria-hidden="true"></div><div class="wall b" id="wallB" aria-hidden="true"></div><div class="facade" id="facade"></div></div>
     <svg class="base" id="base" viewBox="0 0 400 24" aria-hidden="true"></svg>
+   </div>
   </div>
+  <p class="hint" style="margin-top:8px">arrastra el edificio para girarlo</p>
 
   <style>
   .jar{max-width:900px;margin:34px auto 0}
@@ -159,9 +187,9 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus
   .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:14px}
   .note{background:var(--cream);border:2.5px solid var(--blue);border-radius:6px 16px 8px 14px;padding:12px 14px;transform:rotate(var(--r));box-shadow:2px 3px 0 var(--blue)}
   .note small{font-weight:800;color:var(--soft)}
-  .note p{margin:2px 0 0;font:400 21px/1.2 "Gochi Hand",cursive;color:var(--blue);overflow-wrap:anywhere}
+  .note p{margin:2px 0 0;font:400 21px/1.2 var(--hand);color:var(--blue);overflow-wrap:anywhere}
   .move{max-width:560px;margin:22px auto 0;background:var(--cream);border:2.5px solid var(--blue);border-radius:18px;padding:12px 16px}
-  .move summary{font:400 22px "Gochi Hand",cursive;color:var(--blue);cursor:pointer}
+  .move summary{font:400 22px var(--hand);color:var(--blue);cursor:pointer}
   .move p{font-size:15px}
   .move textarea{margin:10px 0}
   .empty{border:2.5px dashed var(--blue);border-radius:16px;padding:16px;text-align:center;background:#ffffff66}
@@ -183,9 +211,9 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus
 
 <style>
 footer{text-align:center;padding:10px 16px 44px;font-size:14px;color:var(--soft)}
-footer b{font:400 26px "Gochi Hand",cursive;display:block;color:var(--blue)}
+footer b{font:400 26px var(--hand);display:block;color:var(--blue)}
 footer p{max-width:36em;margin:6px auto 0}
-.toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:var(--cream);color:var(--blue);border:2.5px solid var(--blue);padding:8px 18px;border-radius:99px;font:400 20px "Gochi Hand",cursive;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;max-width:calc(100% - 32px);text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:var(--cream);color:var(--blue);border:2.5px solid var(--blue);padding:8px 18px;border-radius:99px;font:400 20px var(--hand);opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1}
 </style>
 <footer>
@@ -204,12 +232,45 @@ footer p{max-width:36em;margin:6px auto 0}
   <p id="storyTip">Descárgala o compártela directo a tu historia.</p>
   <div class="row"><button class="btn main" id="storyShare" hidden>compartir</button><a class="btn" id="storyDl" download="historia-20-dias.png" style="text-decoration:none;display:inline-flex;align-items:center">descargar</a><button class="btn" id="storyCopy">copiar texto</button><button class="btn" id="storyClose">listo</button></div>
 </div>
+<style>
+#pg{position:fixed;right:12px;bottom:12px;z-index:7;width:min(330px,calc(100% - 24px));max-height:min(70vh,560px);overflow:auto;background:#fff;border:2.5px solid var(--blue);border-radius:18px;padding:12px 14px;box-shadow:3px 4px 0 var(--blue);font-size:14px;color:var(--ink)}
+#pg h3{margin:0 0 6px;font:400 24px var(--hand);color:var(--blue);display:flex;justify-content:space-between;align-items:center}
+#pg h4{margin:10px 0 4px;font-size:13px;color:var(--soft)}
+#pg label{display:grid;grid-template-columns:90px 1fr 36px;align-items:center;gap:8px;margin:4px 0}
+#pg input[type=range]{width:100%;accent-color:var(--blue)}
+#pg input[type=color]{width:100%;height:30px;border:1.5px solid var(--blue);border-radius:8px;padding:0;background:none}
+#pg select{font:inherit;padding:4px;border-radius:8px;border:1.5px solid var(--blue)}
+#pg .pre{display:flex;flex-wrap:wrap;gap:6px}
+#pg .pre button{border:2px solid var(--blue);border-radius:99px;background:#fff;padding:4px 10px;font-size:13px;font-weight:700}
+#pg .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#pg .acts button{border:2px solid var(--blue);border-radius:12px;background:var(--yel);padding:6px 10px;font-weight:800}
+#pg.min>*:not(h3){display:none}
+</style>
+<aside id="pg" hidden aria-label="Playground de diseño">
+  <h3>playground <button id="pgMin" style="border:0;background:none;font:800 14px Nunito;color:var(--blue)">ocultar</button></h3>
+  <h4>combinaciones</h4><div class="pre" id="pgPre"></div>
+  <h4>colores</h4>
+  <label>fondo<input type="color" data-v="--pink"><span></span></label>
+  <label>tinta<input type="color" data-v="--blue"><span></span></label>
+  <label>papel<input type="color" data-v="--cream"><span></span></label>
+  <label>amarillo<input type="color" data-v="--yel"><span></span></label>
+  <label>acento<input type="color" data-v="--acc"><span></span></label>
+  <h4>línea</h4>
+  <label>grosor<input type="range" id="pgLw" min=".5" max="2" step=".1"><span></span></label>
+  <label>temblor<input type="range" id="pgWob" min="0" max="5" step=".1"><span></span></label>
+  <label>crayón<input type="range" id="pgTex" min="0" max=".9" step=".05"><span></span></label>
+  <label>vaivén 3D<input type="range" id="pgSw" min="0" max="20" step="1"><span></span></label>
+  <h4>letra</h4>
+  <select id="pgFont"><option>Gochi Hand</option><option>Gaegu</option><option>Patrick Hand</option><option>Caveat</option></select>
+  <div class="acts"><button id="pgCopy">copiar ajustes</button><button id="pgReset">restablecer</button></div>
+</aside>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
 const B='#3653b8',C='#fbf4e4',W='#ffffff',Y='#ffe27a',K='#f7a8c0',G='#a9dcc0';
-const ink=(s,w=2.2)=>`<g fill="none" stroke="${B}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">${s}</g><g class="ghost" fill="none" stroke="${B}" stroke-width="${(w*.55).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" opacity=".45" transform="translate(.9 .7)" filter="url(#rough2)">${s}</g>`;
+let LW=1;
+const ink=(s,w=2.2)=>`<g fill="none" stroke="${B}" stroke-width="${(w*LW).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">${s}</g><g class="ghost" fill="none" stroke="${B}" stroke-width="${(w*.55*LW).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" opacity=".45" transform="translate(.9 .7)" filter="url(#rough2)">${s}</g>`;
 const flake=(x,y)=>`<path d="M${x-3} ${y}h6M${x} ${y-3}v6M${x-2} ${y-2}l4 4M${x+2} ${y-2}l-4 4" stroke-width="1.2"/>`;
 const ART={
 12:`<path d="M12 92V58h76v34z" fill="${C}"/><path d="M20 92V75a8 8 0 0 1 16 0v17M42 92V75a8 8 0 0 1 16 0v17M64 92V75a8 8 0 0 1 16 0v17" fill="${W}"/><path d="M7 58h86M13 65h74"/><circle cx="50" cy="34" r="20" fill="${W}"/><path d="M50 18v4M50 46v4M34 34h4M62 34h4M50 34V24M50 34l8 5"/><path d="M42 12q8-6 16 0"/>${flake(14,20)}${flake(86,24)}`,
@@ -318,18 +379,36 @@ function show(v){['intro','day','build'].forEach(id=>$(id).hidden=id!==v);window
 function tryOpen(d,el){if(!isOpen(d)){if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}toast(`esta ventana se abre el ${lbl(byD(d))}`);return}openDay(d)}
 
 /* ventana del día */
-const shutterFront=(d,side)=>`<svg viewBox="0 0 100 232" preserveAspectRatio="none">${ink(`<rect x="5" y="5" width="90" height="222"/><path d="M5 116h90M50 5v222"/><rect x="15" y="16" width="70" height="86"/><rect x="15" y="130" width="70" height="86"/>`,2.4)}${side==='l'?`<circle cx="88" cy="116" r="4" fill="${B}"/>`:`<circle cx="12" cy="116" r="4" fill="${B}"/>`}</svg>`;
+const shutterFront=(d,side,v=0)=>{const knob=side==='l'?`<circle cx="88" cy="116" r="4" fill="${B}"/>`:`<circle cx="12" cy="116" r="4" fill="${B}"/>`;
+ const body=[
+  `<rect x="5" y="5" width="90" height="222"/><path d="M5 116h90M50 5v222"/><rect x="15" y="16" width="70" height="86"/><rect x="15" y="130" width="70" height="86"/>`,
+  `<rect x="5" y="5" width="90" height="222"/><rect x="16" y="16" width="68" height="200" fill="#e3eefb"/><path d="M50 16v200M16 82h68M16 150h68"/><path d="M24 30l14-10M60 96l14-10" stroke-width="1.4"/>`,
+  `<rect x="5" y="5" width="90" height="222"/>${Array.from({length:17},(_,q)=>`<path d="M14 ${20+q*12}l72 6"/>`).join('')}`,
+  `<rect x="5" y="5" width="90" height="222"/><rect x="15" y="16" width="70" height="200"/><path d="M50 70c-14-16-30-6-20 10l20 20l20-20c10-16-6-26-20-10z" fill="${K}"/><path d="M30 150h40M30 170h40M30 190h40" stroke-width="1.4"/>`][v];
+ return `<svg viewBox="0 0 100 232" preserveAspectRatio="none">${ink(body+knob,2.4)}</svg>`};
 const shutterBack=()=>`<svg viewBox="0 0 100 232" preserveAspectRatio="none">${ink('<rect x="5" y="5" width="90" height="222"/>',2.4)}</svg>`;
 let cur=null;
 function openDay(d){
  const i=DAYS.findIndex(x=>x.d===d),x=DAYS[i];cur=i;
  $('dDate').textContent=`${lbl(x)} · día ${i+1} de 20 · ${x.s}`;
  $('dName').textContent=x.p;
- $('arch').innerHTML=ink(`<path d="M100 70 Q200 -6 300 70" fill="${C}"/><path d="M118 70 Q200 10 282 70"/>`,2.6)+ink(`<ellipse cx="200" cy="44" rx="22" ry="13" fill="${C}"/>`,2.2)+`<text x="200" y="45" text-anchor="middle" dominant-baseline="central" style="font:20px 'Gochi Hand',cursive;fill:${B}">${d}</text>`;
- $('sill').innerHTML=ink(`<path d="M80 4h240v12H80z" fill="${C}"/><path d="M96 16v10h14V16M290 16v10h14V16"/>`,2.6);
+ const v=i%4,num=`<text x="200" y="${[45,48,47,22][v]}" text-anchor="middle" dominant-baseline="central" style="font:20px var(--hand);fill:var(--blue)">${d}</text>`;
+ const tops=[
+  ink(`<path d="M100 70 Q200 -6 300 70" fill="${C}"/><path d="M118 70 Q200 10 282 70"/>`,2.6)+ink(`<ellipse cx="200" cy="44" rx="22" ry="13" fill="${C}"/>`,2.2),
+  ink(`<path d="M86 34h228v20H86z" fill="${C}"/><path d="M96 54h208v16H96z" fill="${C}"/><path d="M110 54v16M290 54v16"/>`,2.6)+ink(`<ellipse cx="200" cy="48" rx="24" ry="12" fill="${C}"/>`,2.2),
+  ink(`<path d="M92 70L200 6L308 70Z" fill="${C}"/><path d="M118 62L200 18L282 62"/>`,2.6)+ink(`<ellipse cx="200" cy="47" rx="20" ry="12" fill="${C}"/>`,2.2),
+  ink(`<path d="M100 36h200v12q-12.5 22-25 0q-12.5 22-25 0q-12.5 22-25 0q-12.5 22-25 0q-12.5 22-25 0q-12.5 22-25 0q-12.5 22-25 0q-12.5 22-25 0z" fill="${K}"/><path d="M96 36h208"/>`,2.6)+ink(`<ellipse cx="200" cy="22" rx="20" ry="12" fill="${C}"/>`,2.2)];
+ $('arch').innerHTML=tops[v]+num;
+ const pot=(x,f)=>`<g transform="translate(${x} 30) scale(1.7) translate(${-x} -30)"><path d="M${x-12} 30l3 18h18l3-18z" fill="${f}"/><path d="M${x} 30v-14M${x} 22q-8-6-10 0M${x} 18q8-6 10 0"/><circle cx="${x}" cy="12" r="5" fill="${K}"/></g>`;
+ const sills=[
+  ink(`<path d="M80 30h240v12H80z" fill="${C}"/><path d="M96 42v10h14V42M290 42v10h14V42"/>`,2.6),
+  ink(`<path d="M80 30h240v12H80z" fill="${C}"/>${pot(130,Y)}${pot(270,C)}`,2.4),
+  ink(`<path d="M74 30h252v16H74z" fill="${C}"/><path d="M90 46l6 8h208l6-8"/>`,2.6),
+  ink(`<path d="M80 30h240v12H80z" fill="${C}"/><path d="M96 42q52 18 104 0q52 18 104 0" stroke-width="1.4"/>${[110,150,200,250,290].map((x,q)=>`<ellipse cx="${x}" cy="${q%2?52:48}" rx="4" ry="6" fill="${[Y,K,G][q%3]}" stroke-width="1.4"/>`).join('')}`,2.4)];
+ $('sill').innerHTML=sills[v];
  $('op').innerHTML=`<img src="fotos/${x.a}.jpg" alt="${esc(x.p)} en invierno">`;
- $('fr').innerHTML=ink('<rect x="3" y="3" width="194" height="226"/>',3);
- $('fL').innerHTML=shutterFront(d,'l');$('fR').innerHTML=shutterFront(d,'r');
+ $('fr').innerHTML=ink('<rect x="3" y="3" width="194" height="226"/>'+(v===2?`<path d="M3 4h194"/><path d="M5 6q26 70 6 130q-4-60-2-130z" fill="${C}"/><path d="M195 6q-26 70-6 130q4-60 2-130z" fill="${C}"/><path d="M8 120l14 6M192 120l-14 6"/>`:''),3);
+ $('fL').innerHTML=shutterFront(d,'l',(i+1)%4);$('fR').innerHTML=shutterFront(d,'r',(i+1)%4);
  $('bL').innerHTML=shutterBack()+`<small><span>tu reto</span></small><span>${esc(x.rs)}</span>`;
  $('bR').innerHTML=shutterBack()+`<small><span>gracias por…</span></small><span>${esc(x.gs)}</span>`;
  setOpen(false,true);
@@ -412,13 +491,37 @@ function cellSVG(i){
  if(v===1)fr=ink(`<path d="M15 18h110v12H15z" fill="${C}"/><path d="M25 30h90v110H25z"/><path d="M17 140h106v9H17z" fill="${C}"/><path d="M24 149v8h10v-8M106 149v8h10v-8"/>`,2.6);
  if(v===2)fr=ink(`<path d="M25 30h90v110H25z"/><path d="M18 28h104"/>${o?`<path d="M25 30q16 44 5 74M115 30q-16 44-5 74M24 80l10 4M116 80l-10 4"/>`:''}<path d="M17 140h106v9H17z" fill="${C}"/>`,2.6);
  if(v===3)fr=ink(`<path d="M32 30h76v110H32z"/>${o?`<path d="M32 30L10 38V132L32 140zM108 30L130 38V132L108 140z" fill="${C}"/><path d="M14 60l14-4M14 110l14 4M126 60l-14-4M126 110l-14 4"/>`:''}<path d="M24 140h92v9H24z" fill="${C}"/>`,2.6);
- const oval=ink(`<ellipse cx="70" cy="${v===1?24:18}" rx="15" ry="9" fill="${C}"/>`,2)+`<text x="70" y="${v===1?25:19}" text-anchor="middle" dominant-baseline="central" style="font:15px 'Gochi Hand',cursive;fill:${B}">${d}</text>`;
+ const oval=ink(`<ellipse cx="70" cy="${v===1?24:18}" rx="15" ry="9" fill="${C}"/>`,2)+`<text x="70" y="${v===1?25:19}" text-anchor="middle" dominant-baseline="central" style="font:15px var(--hand);fill:var(--blue)">${d}</text>`;
  const star=S.done[d]?ink(`<path d="M120 6l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="${Y}"/>`,1.6):'';
  const back=`<rect x="${v===3?32:25}" y="${v===0?40:30}" width="${v===3?76:90}" height="${v===0?100:110}" fill="#fff"/>`;
- return `<svg viewBox="0 0 140 162">${back}${inside}${fr}${oval}${star}</svg>`;
+ const pts=[];const L=8,T=34,Rr=132,Bt=154;
+ for(let q=0;q<=6;q++)pts.push([L+(Rr-L)*q/6,T+Math.sin(q)*2]);for(let q=1;q<=6;q++)pts.push([Rr+Math.sin(q)*2,T+(Bt-T)*q/6]);
+ for(let q=1;q<=6;q++)pts.push([Rr-(Rr-L)*q/6,Bt+Math.sin(q)*2]);for(let q=1;q<6;q++)pts.push([L+Math.sin(q)*2,Bt-(Bt-T)*q/6]);
+ const lc=[Y,K,G,'#8fb4ff'];
+ const lights=`<path d="M${pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}Z" fill="none" stroke="${B}" stroke-width=".9" opacity=".7"/>`+pts.map((p,q)=>`<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="3.4" ry="4.6" fill="${lc[(q+i)%4]}" stroke="${B}" stroke-width="1" class="${q%2?'tw':'tw2'}"/>`).join('');
+ return `<svg viewBox="0 0 140 162" style="overflow:visible">${back}${lights}${inside}${fr}${oval}${star}</svg>`;
 }
 function renderBuild(){
- $('roof').innerHTML=ink(`<path d="M24 168 L200 30 L376 168 Z" fill="${C}"/><path d="M200 30c-20-24-50-14-40 4c9 12 29 1 40-4M200 30c20-24 50-14 40 4c-9 12-29 1-40-4M200 30l-9 24M200 30l10 23"/>`,2.8)+`<text x="200" y="112" text-anchor="middle" style="font:25px 'Gochi Hand',cursive;fill:${B}">20 días para</text><text x="200" y="142" text-anchor="middle" style="font:25px 'Gochi Hand',cursive;fill:${B}">cerrar el 2026</text>`;
+ const roofBulbs=(()=>{let b='';const lc=[Y,K,G,'#8fb4ff'];for(let q=1;q<20;q++){const t=q/20,x=t<.5?24+(200-24)*t*2:200+(376-200)*(t-.5)*2,y=t<.5?168-(138)*t*2:30+138*(t-.5)*2;b+=`<ellipse cx="${x.toFixed(1)}" cy="${(y+9).toFixed(1)}" rx="4.5" ry="6.5" fill="${lc[q%4]}" stroke="${B}" stroke-width="1.4" class="${q%2?'tw':'tw2'}"/>`}return b})();
+ $('roof').innerHTML=ink(`<path d="M24 168 L200 30 L376 168 Z" fill="${C}"/><path d="M200 30c-20-24-50-14-40 4c9 12 29 1 40-4M200 30c20-24 50-14 40 4c-9 12-29 1-40-4M200 30l-9 24M200 30l10 23"/>`,2.8)+`<text x="200" y="112" text-anchor="middle" style="font:25px var(--hand);fill:var(--blue)">20 días para</text><text x="200" y="142" text-anchor="middle" style="font:25px var(--hand);fill:var(--blue)">cerrar el 2026</text>`+roofBulbs;
+ const fl=(x,y,r=5)=>`<path d="M${x-r} ${y}h${2*r}M${x} ${y-r}v${2*r}M${x-r*.7} ${y-r*.7}l${1.4*r} ${1.4*r}M${x+r*.7} ${y-r*.7}l${-1.4*r} ${1.4*r}" stroke-width="1.6"/>`;
+ const sta=(x,y,r=8,f)=>{let d='';for(let q=0;q<10;q++){const a=-Math.PI/2+q*Math.PI/5,rr=q%2?r*.42:r;d+=(q?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="${f||'none'}" stroke-width="1.6"/>`};
+ let bulbs='';for(let q=0;q<9;q++){const t=(q+.5)/9,x=10+280*t,y=30+4*60*t*(1-t);bulbs+=`<ellipse cx="${x.toFixed(1)}" cy="${(y+9).toFixed(1)}" rx="5" ry="8" fill="${[Y,K,G][q%3]}" stroke-width="1.6"/>`}
+ let leaves='';for(let q=0;q<16;q++){const a=q/16*Math.PI*2,x=150+44*Math.cos(a),y=165+44*Math.sin(a);leaves+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(9*Math.cos(a+1.2)).toFixed(1)} ${(9*Math.sin(a+1.2)).toFixed(1)}" stroke-width="2"/>`}
+ $('wallB').innerHTML=`<svg viewBox="0 0 300 430">${ink(`<path d="M10 30 Q150 90 290 30" stroke-width="1.6"/>${bulbs}
+  <circle cx="150" cy="165" r="44" fill="none" stroke-width="16" style="stroke:var(--green)"/><circle cx="150" cy="165" r="52"/><circle cx="150" cy="165" r="36"/>${leaves}
+  <circle cx="128" cy="135" r="4" fill="${K}"/><circle cx="178" cy="150" r="4" fill="${K}"/><circle cx="165" cy="202" r="4" fill="${K}"/><circle cx="118" cy="190" r="4" fill="${K}"/>
+  <path d="M150 208c-14-16-34-12-26 2c6 9 20 2 26-2zM150 208c14-16 34-12 26 2c-6 9-20 2-26-2zM150 208l-12 26M150 208l13 25" fill="${K}"/>
+  <path d="M40 400v-34h46v34zM36 358h54v8H36zM63 358v42M63 358c-10-14-24-8-16 0zM63 358c10-14 24-8 16 0" fill="${Y}"/>
+  <path d="M100 400v-26h36v26zM97 368h42v6H97zM118 368v32" fill="${K}"/>
+  <path d="M250 330l26 70h-52z" fill="${G}"/><path d="M244 400h12v12h-12z" fill="${C}"/>${sta(250,322,9,Y)}
+  <path d="M168 400v-20h40v20zM188 380v20" fill="${C}"/>
+  ${sta(40,110,9,Y)}${sta(262,120,7)}${sta(70,250,6)}${sta(232,240,8,Y)}${fl(28,180)}${fl(272,190)}${fl(60,320,4)}${fl(220,300,4)}${fl(150,60,4)}
+  <path d="M10 412h280"/>`,2.2)}<text x="150" y="285" text-anchor="middle" style="font:34px var(--hand);fill:var(--blue)">feliz 2027</text><text x="150" y="318" text-anchor="middle" style="font:20px var(--hand);fill:var(--blue)">@zumarideas</text></svg>`;
+ const side=`<svg preserveAspectRatio="xMidYMin slice" viewBox="0 0 140 1400">${ink(Array.from({length:14},(_,q)=>{const y=60+q*100;return q%2?sta(40+(q%3)*25,y,8,q%4===1?Y:null)+fl(105,y+40,6):fl(35,y,6)+`<ellipse cx="${100-(q%3)*12}" cy="${y+30}" rx="5" ry="8" fill="${[Y,K,G][q%3]}" stroke-width="1.6"/>`}).join('')+`<path d="M70 0 ${Array.from({length:14},(_,q)=>`Q${q%2?120:20} ${q*100+50} 70 ${q*100+100}`).join(' ')}" stroke-width="1.4"/>`,2)}</svg>`;
+ $('wallL').innerHTML=side;$('wallR').innerHTML=side;
+ $('roofB').innerHTML=ink(`<path d="M24 168 L200 30 L376 168 Z" fill="${C}"/>`,2.8);
+ requestAnimationFrame(layoutRoof);
  $('base').innerHTML=ink(`<path d="M8 3h384v16H8z" fill="${C}"/>`,2.8);
  $('facade').innerHTML=DAYS.map((x,i)=>`<button class="cell${isToday(x.d)?' today':''}" data-d="${x.d}" aria-label="${lbl(x)}, ${esc(x.p)}${isOpen(x.d)?'':', todavía cerrada'}">${cellSVG(i)}</button>`).join('');
  const n=DAYS.filter(x=>S.done[x.d]).length;
@@ -427,8 +530,18 @@ function renderBuild(){
  $('jarArt').innerHTML=jarSVG(notes.length);$('jarCount').textContent=notes.length?`${notes.length} de 20 papelitos.`:'';
  $('notes').innerHTML=notes.length?notes.map((x,i)=>`<div class="note" style="--r:${(i%2?1:-1)*((i%3)*.6+.4)}deg"><small>${lbl(x)} · ${esc(x.p)}</small><p>${esc(S.notes[x.d])}</p></div>`).join(''):'<div class="empty">Tu frasco está vacío todavía. Abre la ventana de hoy y escribe lo primero que agradeces.</div>';
 }
-$('facade').addEventListener('click',e=>{const b=e.target.closest('.cell');if(b)tryOpen(+b.dataset.d,b)});
-const goBuild=()=>{renderBuild();show('build')};
+$('facade').addEventListener('click',e=>{if(e.detail!==0)return;const b=e.target.closest('.cell');if(b)tryOpen(+b.dataset.d,b)});
+function layoutRoof(){const W=$('roof').clientWidth;if(!W)return;const k=W/400,L=Math.hypot(176,138)*k,a=Math.atan2(138,176)*180/Math.PI;
+ $('rsL').style.cssText=`width:${L}px;transform:translate(${24*k}px,${168*k}px) rotate(${-a}deg) rotateX(-90deg)`;
+ $('rsR').style.cssText=`width:${L}px;transform:translate(${200*k}px,${30*k}px) rotate(${a}deg) rotateX(-90deg)`}
+window.addEventListener('resize',()=>{if(!$('build').hidden)layoutRoof()});
+const goBuild=()=>{renderBuild();show('build');const b=$('b3d');b.classList.remove('intro','drag');void b.offsetWidth;b.classList.add('intro');setTimeout(()=>{b.classList.remove('intro');toast('elige tu ventana')},3300)};
+{let st=null,moved=false;const bw=$('bwrap'),b3=$('b3d');
+ bw.addEventListener('pointerdown',e=>{st=e.clientX;moved=false});
+ bw.addEventListener('pointermove',e=>{if(st===null)return;const dx=e.clientX-st;if(!moved&&Math.abs(dx)<10)return;moved=true;b3.classList.remove('intro');b3.classList.add('drag','hold');b3.style.setProperty('--ry',Math.max(-55,Math.min(55,dx/3))+'deg')});
+ const end=e=>{if(st===null)return;st=null;if(!moved){if(e&&e.type==='pointerup'){const c=[...document.querySelectorAll('#facade .cell')].find(k=>{const r=k.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});if(c)tryOpen(+c.dataset.d,c)}return}b3.classList.remove('hold');b3.style.setProperty('--ry','0deg');setTimeout(()=>{if(!b3.classList.contains('hold'))b3.classList.remove('drag')},520)};
+ bw.addEventListener('pointerup',end);bw.addEventListener('pointercancel',end);bw.addEventListener('pointerleave',end);
+ bw.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)}
 const goJar=()=>{goBuild();setTimeout(()=>$('jar').scrollIntoView({behavior:'smooth'}),60)};
 function jarBtns(){const n=DAYS.filter(x=>(S.notes[x.d]||'').trim()).length;['toJar1','toJar2','toJar3'].forEach(id=>$(id).textContent=n?`mi frasco · ${n}`:'mi frasco')}
 ['toJar1','toJar2','toJar3'].forEach(id=>$(id).onclick=goJar);
@@ -437,7 +550,7 @@ function jarSVG(n){
  let papers='';
  for(let k=0;k<n;k++){const r=Math.floor(k/5),c=k%5,x=56+c*22+(r%2?11:0),y=200-r*15,a=((k*47)%30)-15;
   papers+=`<g transform="rotate(${a} ${x} ${y})"><path d="M${x-10} ${y-6}h20v12h-20z" fill="${cols[k%cols.length]}"/><path d="M${x-10} ${y-6}l10 6 10-6"/></g>`}
- return ink(`<path d="M64 20h92v22H64z" fill="${K}"/><path d="M70 42h80v12H70z" fill="${C}"/><path d="M68 54Q40 62 40 96V196Q40 222 66 222H154Q180 222 180 196V96Q180 62 152 54Z" fill="#ffffff"/>${papers}<path d="M54 92q-4 40 0 90" stroke-width="2" opacity=".6"/><path d="M76 100h68v30H76z" fill="${C}"/>`,2.6)+`<text x="110" y="121" text-anchor="middle" style="font:18px 'Gochi Hand',cursive;fill:${B}">gracias</text>`;
+ return ink(`<path d="M64 20h92v22H64z" fill="${K}"/><path d="M70 42h80v12H70z" fill="${C}"/><path d="M68 54Q40 62 40 96V196Q40 222 66 222H154Q180 222 180 196V96Q180 62 152 54Z" fill="#ffffff"/>${papers}<path d="M54 92q-4 40 0 90" stroke-width="2" opacity=".6"/><path d="M76 100h68v30H76z" fill="${C}"/>`,2.6)+`<text x="110" y="121" text-anchor="middle" style="font:18px var(--hand);fill:var(--blue)">gracias</text>`;
 }
 const goToday=()=>{const t=openIdx();if(t<0){toast('la primera ventana se abre el '+lbl(DAYS[0]));return}openDay(DAYS[t].d)};
 $('goToday').onclick=goToday;$('goToday2').onclick=goToday;
@@ -452,33 +565,35 @@ function wl(c,pts,r,close){[[0,0,6,1],[1.6,1.2,3,.4]].forEach(([ox,oy,w,a])=>{c.
  c.stroke();c.restore()})}
 function box(c,x,y,w,h,fill,r){c.fillStyle=fill;c.fillRect(x,y,w,h);wl(c,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],r,true)}
 function wrap(c,t,maxW){const ws=t.split(' '),L=[];let l='';ws.forEach(w=>{const tt=l?l+' '+w:w;if(c.measureText(tt).width>maxW&&l){L.push(l);l=w}else l=tt});if(l)L.push(l);return L}
-function garland(c){c.strokeStyle=B;c.lineWidth=3;c.beginPath();c.moveTo(0,40);c.quadraticCurveTo(270,190,540,60);c.quadraticCurveTo(810,190,1080,40);c.stroke();
- const bulbs=[Y,'#f7a8c0',Y,'#a9dcc0',Y,'#8fb4ff'];
+function pal(){const cs=getComputedStyle(document.documentElement),g=k=>cs.getPropertyValue(k).trim();return{B:g('--blue'),C:g('--cream'),Y:g('--yel'),K:g('--acc'),G:g('--green'),BG:g('--pink'),S:g('--soft')}}
+function HF(){return getComputedStyle(document.documentElement).getPropertyValue('--hand').trim()||'"Gochi Hand", cursive'}
+function garland(c){const {B,Y,K,G}=pal();c.strokeStyle=B;c.lineWidth=3;c.beginPath();c.moveTo(0,40);c.quadraticCurveTo(270,190,540,60);c.quadraticCurveTo(810,190,1080,40);c.stroke();
+ const bulbs=[Y,K,Y,G,Y,'#8fb4ff'];
  for(let k=0;k<12;k++){const t=(k+.5)/12,px=t*1080,py=t<.5?(1-t*2)**2*40+2*(t*2)*(1-t*2)*190+(t*2)**2*60:(1-(t-.5)*2)**2*60+2*((t-.5)*2)*(1-(t-.5)*2)*190+((t-.5)*2)**2*40;
   c.fillStyle=bulbs[k%bulbs.length];c.beginPath();c.ellipse(px,py+18,11,16,0,0,7);c.fill();c.lineWidth=3;c.stroke()}}
-function star(c,sx,sy,R1,fill,r){const st=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?R1*.42:R1;st.push([sx+rr*Math.cos(a),sy+rr*Math.sin(a)])}
+function star(c,sx,sy,R1,fill,r){const {B}=pal();c.strokeStyle=B;const st=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?R1*.42:R1;st.push([sx+rr*Math.cos(a),sy+rr*Math.sin(a)])}
  if(fill){c.fillStyle=fill;c.beginPath();st.forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill()}c.lineWidth=3;wl(c,st,r,true)}
 async function makeStory(i,left){
- const x=DAYS[i];
- try{await Promise.all([document.fonts.load('60px "Gochi Hand"'),document.fonts.load('800 34px Nunito')])}catch(e){}
+ const x=DAYS[i],{B,C,Y,K,BG,S}=pal();
+ try{await Promise.all([document.fonts.load(`60px ${HF()}`),document.fonts.load('800 34px Nunito')])}catch(e){}
  const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const c=cv.getContext('2d'),r=rng(x.d*97+7);
- c.fillStyle='#f3c6d2';c.fillRect(0,0,1080,1920);c.strokeStyle=B;c.lineCap='round';c.lineJoin='round';
+ c.fillStyle=BG;c.fillRect(0,0,1080,1920);c.strokeStyle=B;c.lineCap='round';c.lineJoin='round';
  garland(c);
- c.textAlign='center';c.fillStyle='#6b6f9a';c.font='800 34px Nunito, sans-serif';c.fillText(`día ${i+1} de 20 · ${left}`,540,290);
- c.fillStyle=B;c.font='72px "Gochi Hand", cursive';c.fillText('20 días para cerrar el 2026',540,380);
+ c.textAlign='center';c.fillStyle=S;c.font='800 34px Nunito, sans-serif';c.fillText(`día ${i+1} de 20 · ${left}`,540,290);
+ c.fillStyle=B;c.font=`72px ${HF()}`;c.fillText('20 días para cerrar el 2026',540,380);
  const T=560,H=820;
  c.fillStyle=C;c.beginPath();c.moveTo(300,T);c.quadraticCurveTo(540,T-190,780,T);c.closePath();c.fill();c.strokeStyle=B;
  const arc=[];for(let k=0;k<=24;k++){const t=k/24;arc.push([300+480*t,(1-t)**2*T+2*t*(1-t)*(T-190)+t*t*T])}wl(c,arc,r,false);
  c.fillStyle=C;c.beginPath();c.ellipse(540,T-78,62,38,0,0,7);c.fill();const ov=[];for(let k=0;k<20;k++){const a=k/20*Math.PI*2;ov.push([540+62*Math.cos(a),T-78+38*Math.sin(a)])}wl(c,ov,r,true);
- c.fillStyle=B;c.font='48px "Gochi Hand", cursive';c.fillText(String(x.d),540,T-62);
+ c.fillStyle=B;c.font=`48px ${HF()}`;c.fillText(String(x.d),540,T-62);
  box(c,300,T,480,H,'#ffffff',r);box(c,60,T,240,H,C,r);box(c,780,T,240,H,C,r);
  [[60,T],[780,T]].forEach(([sx,sy])=>{box(c,sx+30,sy+40,180,330,C,r);box(c,sx+30,sy+450,180,330,C,r)});
  box(c,220,T+H,640,34,C,r);box(c,250,T+H+34,40,26,C,r);box(c,790,T+H+34,40,26,C,r);
- c.fillStyle='#6b6f9a';c.font='40px "Gochi Hand", cursive';c.fillText('para ti',540,T+90);
- let fs=60,lines;do{c.font=`${fs}px "Gochi Hand", cursive`;lines=wrap(c,x.f,410);fs-=2}while(lines.length*fs*1.22>H-200&&fs>30);
+ c.fillStyle=S;c.font=`40px ${HF()}`;c.fillText('para ti',540,T+90);
+ let fs=60,lines;do{c.font=`${fs}px ${HF()}`;lines=wrap(c,x.f,410);fs-=2}while(lines.length*fs*1.22>H-200&&fs>30);
  const lh=(fs+2)*1.22,y0=T+H/2-(lines.length*lh)/2+lh*.75+30;c.fillStyle=B;lines.forEach((l,k)=>c.fillText(l,540,y0+k*lh));
- c.fillStyle=B;c.font='66px "Gochi Hand", cursive';c.fillText('@zumarideas',540,T+H+190);
- c.fillStyle='#6b6f9a';c.font='800 34px Nunito, sans-serif';c.fillText('#20DíasParaCerrarEl2026',540,T+H+255);
+ c.fillStyle=B;c.font=`66px ${HF()}`;c.fillText('@zumarideas',540,T+H+190);
+ c.fillStyle=S;c.font='800 34px Nunito, sans-serif';c.fillText('#20DíasParaCerrarEl2026',540,T+H+255);
  [[120,1700],[960,1660],[110,470],[970,480]].forEach(([sx,sy])=>{const st=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?10:24;st.push([sx+rr*Math.cos(a),sy+rr*Math.sin(a)])}c.lineWidth=3;wl(c,st,r,true)});
  cv.toBlob(b=>showStory(b,`frase-dia-${i+1}.png`),'image/png');
  $('storyCopy').onclick=()=>copy(`"${x.f}"\n\nDía ${i+1} de 20 · ${left}\n#20DíasParaCerrarEl2026 · @zumarideas\n${LINK}`,'texto copiado');
@@ -491,36 +606,69 @@ function showStory(b,name){const u=URL.createObjectURL(b);$('storyImg').src=u;$(
  $('story').hidden=false;$('storyClose').focus()}
 const LINK=location.origin+location.pathname;
 async function makeJarStory(){
+ const {B,C,Y,K,G,BG,S}=pal();
  const L=DAYS.filter(x=>(S.notes[x.d]||'').trim());
  if(!L.length){toast('todavía no hay nada en tu frasco');return}
- try{await Promise.all([document.fonts.load('60px "Gochi Hand"'),document.fonts.load('800 34px Nunito')])}catch(e){}
+ try{await Promise.all([document.fonts.load(`60px ${HF()}`),document.fonts.load('800 34px Nunito')])}catch(e){}
  const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const c=cv.getContext('2d'),r=rng(L.length*31+5);
- c.fillStyle='#f3c6d2';c.fillRect(0,0,1080,1920);c.strokeStyle=B;c.lineCap='round';c.lineJoin='round';c.textAlign='center';
+ c.fillStyle=BG;c.fillRect(0,0,1080,1920);c.strokeStyle=B;c.lineCap='round';c.lineJoin='round';c.textAlign='center';
  garland(c);c.strokeStyle=B;
- c.fillStyle=B;c.font='100px "Gochi Hand", cursive';c.fillText('gracias 2026 por…',540,325);
+ c.fillStyle=B;c.font=`100px ${HF()}`;c.fillText('gracias 2026 por…',540,325);
  [[70,520,26,Y],[1010,560,30,null],[90,900,18,null],[995,980,24,Y],[60,1300,30,null],[1015,1380,20,'#f7a8c0'],[100,1640,22,Y],[985,1700,28,null]].forEach(([sx,sy,R1,f])=>star(c,sx,sy,R1,f,r));
  c.save();c.translate(0,40);
- box(c,280,345,520,70,'#f7a8c0',r);box(c,360,415,360,40,C,r);
- c.fillStyle=B;c.font='42px "Gochi Hand", cursive';c.fillText('gracias, gracias, gracias',540,394);
+ box(c,280,345,520,70,K,r);box(c,360,415,360,40,C,r);
+ c.fillStyle=B;c.font=`42px ${HF()}`;c.fillText('gracias, gracias, gracias',540,394);
  const jar=[[360,455],[720,455]];const body=[];const pts=[[720,455],[860,500],[930,600],[930,1560],[900,1640],[820,1670],[260,1670],[180,1640],[150,1560],[150,600],[220,500],[360,455]];
- c.fillStyle='#ffffffcc';c.beginPath();pts.forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill();wl(c,pts,r,false);
- const cols=['#f7a8c0','#ffe27a','#a9dcc0','#8fb4ff','#fbf4e4','#c9a8ff'];
+ c.fillStyle='#ffffffcc';c.strokeStyle=B;c.beginPath();pts.forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill();wl(c,pts,r,false);
+ const cols=[K,Y,G,'#8fb4ff',C,'#c9a8ff'];
  const n=L.length,rows=Math.ceil(n/2),rh=Math.min(104,Math.floor(1020/Math.max(rows,1)));
  L.forEach((x,k)=>{const row=Math.floor(k/2),col=k%2,cx=365+col*350+(row%2?12:-12),cy=1610-rh/2-row*rh,a=((k*37)%9-4)*Math.PI/180;
   c.save();c.translate(cx,cy);c.rotate(a);const w=320,h=Math.min(92,rh-8);
   c.fillStyle=cols[k%cols.length];c.fillRect(-w/2,-h/2,w,h);c.strokeStyle=B;c.lineWidth=3;c.strokeRect(-w/2,-h/2,w,h);
-  c.fillStyle=B;let fs=30;c.font=`${fs}px "Gochi Hand", cursive`;let ln=wrap(c,S.notes[x.d].trim(),w-30);
+  c.fillStyle=B;let fs=30;c.font=`${fs}px ${HF()}`;let ln=wrap(c,S.notes[x.d].trim(),w-30);
   if(ln.length>2){ln=ln.slice(0,2);while(c.measureText(ln[1]+'…').width>w-30&&ln[1].length)ln[1]=ln[1].slice(0,-1);ln[1]+='…'}
   const lh=34,y0=ln.length===1?10:-7;ln.forEach((t,m)=>c.fillText(t,0,y0+m*lh));c.restore()});
  c.strokeStyle=B;c.lineWidth=3;wl(c,[[200,640],[195,1000]],r,false);c.restore();
- c.fillStyle=B;c.font='66px "Gochi Hand", cursive';c.fillText('@zumarideas',540,1790);
- c.fillStyle='#6b6f9a';c.font='800 34px Nunito, sans-serif';c.fillText('#20DíasParaCerrarEl2026',540,1850);
+ c.fillStyle=B;c.font=`66px ${HF()}`;c.fillText('@zumarideas',540,1790);
+ c.fillStyle=S;c.font='800 34px Nunito, sans-serif';c.fillText('#20DíasParaCerrarEl2026',540,1850);
  cv.toBlob(b=>showStory(b,'mi-frasco-de-gracias.png'),'image/png');
  $('storyCopy').onclick=()=>copy('Mi frasco de gracias\n\n'+L.map(x=>`${lbl(x)}: ${S.notes[x.d].trim()}`).join('\n')+'\n\n#20DíasParaCerrarEl2026 · @zumarideas\n'+LINK,'texto copiado');
 }
 $('expBtn').onclick=()=>{const o={done:S.done,notes:S.notes,wish:S.wish,retos:S.retos||{}};copy('FRASCO2026:'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))),'código copiado, mándatelo')};
 $('impBtn').onclick=()=>{try{let t=$('impTxt').value.trim();t=t.slice(t.indexOf('FRASCO2026:')+11);const o=JSON.parse(decodeURIComponent(escape(atob(t))));
  S.done=Object.assign({},S.done,o.done);S.notes=Object.assign({},S.notes,o.notes);S.retos=Object.assign({},S.retos||{},o.retos);if(o.wish&&!S.wish)S.wish=o.wish;save();renderBuild();jarBtns();$('impTxt').value='';toast('¡listo! tu frasco ya está aquí')}catch(e){toast('ese código no funcionó, cópialo completo')}};
+const PGDEF={'--pink':'#f3c6d2','--blue':'#3653b8','--cream':'#fbf4e4','--yel':'#ffe27a','--acc':'#f7a8c0',lw:1,wob:1.8,tex:.45,sw:6,font:'Gochi Hand'};
+const PRESETS={'rosado y azul':{},'amarillo y verde':{'--pink':'#fff1cc','--blue':'#0f523c','--cream':'#fffdf5','--yel':'#ffd86b','--acc':'#eaa6a6'},'celeste y rojo':{'--pink':'#dbe9f6','--blue':'#c0392b','--cream':'#fffaf2','--yel':'#ffe27a','--acc':'#f4b6b6'},'papel y tinta':{'--pink':'#f5efe4','--blue':'#1d1d1f','--cream':'#ffffff','--yel':'#f2d16b','--acc':'#e9b8c6'},'noche':{'--pink':'#1f2547','--blue':'#f6e7c8','--cream':'#2c3463','--yel':'#ffd86b','--acc':'#e48aa8'}};
+let PG=Object.assign({},PGDEF);
+try{PG=Object.assign(PG,JSON.parse(localStorage.getItem('zumar-pg')||'{}'))}catch(e){}
+function rerender(){
+ if(!$('build').hidden)renderBuild();
+ if(!$('intro').hidden)runMetro();
+ if(!$('day').hidden&&cur!==null){const o=win.classList.contains('open');openDay(DAYS[cur].d);if(o)setOpen(true,true)}
+}
+function applyPG(re){
+ const st=document.documentElement.style;['--pink','--blue','--cream','--yel','--acc'].forEach(k=>st.setProperty(k,PG[k]));
+ st.setProperty('--ink',PG['--blue']);st.setProperty('--ghost',PG.tex);st.setProperty('--sw',PG.sw);st.setProperty('--hand',`"${PG.font}",cursive`);
+ document.querySelectorAll('#rough feDisplacementMap').forEach(f=>f.setAttribute('scale',PG.wob));document.querySelectorAll('#rough2 feDisplacementMap').forEach(f=>f.setAttribute('scale',(PG.wob*1.33).toFixed(2)));
+ LW=+PG.lw;
+ document.querySelectorAll('#pg input[type=color]').forEach(i=>{i.value=PG[i.dataset.v];i.nextElementSibling.textContent=''});
+ [['pgLw','lw'],['pgWob','wob'],['pgTex','tex'],['pgSw','sw']].forEach(([id,k])=>{$(id).value=PG[k];$(id).nextElementSibling.textContent=PG[k]});
+ $('pgFont').value=PG.font;
+ try{localStorage.setItem('zumar-pg',JSON.stringify(PG))}catch(e){}
+ if(re)rerender();
+}
+$('pgPre').innerHTML=Object.keys(PRESETS).map(k=>`<button type="button" data-p="${k}">${k}</button>`).join('');
+$('pgPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;PG=Object.assign({},PG,PGDEF.__proto__?{}:{},{'--pink':PGDEF['--pink'],'--blue':PGDEF['--blue'],'--cream':PGDEF['--cream'],'--yel':PGDEF['--yel'],'--acc':PGDEF['--acc']},PRESETS[b.dataset.p]);applyPG(true)};
+document.querySelectorAll('#pg input[type=color]').forEach(i=>i.oninput=()=>{PG[i.dataset.v]=i.value;applyPG(false)});
+document.querySelectorAll('#pg input[type=color]').forEach(i=>i.onchange=()=>applyPG(true));
+[['pgLw','lw',true],['pgWob','wob',false],['pgTex','tex',false],['pgSw','sw',false]].forEach(([id,k,re])=>{$(id).oninput=()=>{PG[k]=+$(id).value;applyPG(false)};$(id).onchange=()=>applyPG(re)});
+$('pgFont').onchange=()=>{PG.font=$('pgFont').value;document.fonts.load(`40px "${PG.font}"`).finally(()=>applyPG(true))};
+$('pgCopy').onclick=()=>copy('AJUSTES PLAYGROUND: '+JSON.stringify(PG),'ajustes copiados, pégamelos en el chat');
+$('pgReset').onclick=()=>{PG=Object.assign({},PGDEF);applyPG(true)};
+$('pgMin').onclick=()=>{$('pg').classList.toggle('min');$('pgMin').textContent=$('pg').classList.contains('min')?'abrir':'ocultar'};
+const pgShow=()=>{$('pg').hidden=location.hash!=='#playground'};
+window.addEventListener('hashchange',pgShow);pgShow();
+if(location.hash==='#playground')applyPG(false);
 runMetro();jarBtns();
 }
 </script>
