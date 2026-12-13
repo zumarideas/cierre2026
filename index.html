@@ -236,7 +236,7 @@ footer p{max-width:36em;margin:6px auto 0}
 <div class="story" id="story" hidden role="dialog" aria-modal="true" aria-label="Tu historia">
   <img id="storyImg" alt="Historia con la frase del día">
   <p id="storyTip">Descárgala o compártela directo a tu historia.</p>
-  <div class="row"><button class="btn main" id="storyShare" hidden>compartir</button><a class="btn" id="storyDl" download="historia-20-dias.png" style="text-decoration:none;display:inline-flex;align-items:center">descargar</a><button class="btn" id="storyCopy">copiar texto</button><button class="btn" id="storyClose">listo</button></div>
+  <div class="row"><button class="btn main" id="storyShare" hidden>compartir</button><a class="btn" id="storyDl" download="historia-20-dias.png" style="text-decoration:none;display:inline-flex;align-items:center">descargar</a><button class="btn" id="storyCopy" hidden>copiar texto</button><button class="btn" id="storyClose">listo</button></div>
 </div>
 <style>
 #pg{position:fixed;right:12px;bottom:12px;z-index:7;width:min(330px,calc(100% - 24px));max-height:min(70vh,560px);overflow:auto;background:#fff;border:2.5px solid var(--blue);border-radius:18px;padding:12px 14px;box-shadow:3px 4px 0 var(--blue);font-size:14px;color:var(--ink)}
@@ -457,7 +457,7 @@ function renderDet(i){
  <textarea id="dNote" aria-label="Tu gracias de hoy" placeholder="${esc(x.gp)}">${esc(S.notes[d]||'')}</textarea>
  <button class="btn main" id="dSave" style="justify-self:start">guardar en mi frasco</button>
  <div class="foryou"><div class="blk"><h3>3 · para ti</h3><p>${esc(x.f)}</p></div></div>
-  <div class="blk"><h3>compartir</h3><div class="row" style="justify-content:flex-start"><button class="btn" id="dShare">mi gracias de hoy</button><button class="btn" id="dShareF">historia con la frase</button></div></div>`;
+  <div class="blk"><h3>compartir</h3><div class="row" style="justify-content:flex-start"><button class="btn" id="dShare">historia con mi gracias</button><button class="btn" id="dShareF">historia con la frase</button></div></div>`;
  const nx=DAYS[i+1];
  if(nx&&!isOpen(nx.d))h+=`<p class="hint" style="margin:0">el ${lbl(nx)} se enciende la siguiente estación: <b>${esc(nx.p)}</b>. Vuelve mañana.</p>`;
  $('det').innerHTML=h;
@@ -469,7 +469,7 @@ function renderDet(i){
   ta.value=x.wish?t:(ta.value.trim()?ta.value.trim()+(x.d===1?', ':'\n')+t:(x.d===1?'Mis tres palabras: '+t:'Elegí '+t+'. Me salió…'));ta.dispatchEvent(new Event('input'));ta.focus()};
  $('dSave').onclick=()=>{save();jarBtns();toast((S.notes[d]||'').trim()?'cayó un papelito en tu frasco':'escribe tu gracias para guardarlo en el frasco')};
  const left=i<19?(19-i===1?'falta 1 día para el 2027':`faltan ${19-i} días para el 2027`):'¡ya es 2027!';
- $('dShare').onclick=()=>{const t=(S.notes[d]||'').trim();if(!t){toast('escribe primero tu gracias de hoy');$('dNote').focus();return}copy(`Día ${i+1} de 20 · ${left}\nHoy agradezco: ${t}\n\n#20DíasParaCerrarEl2026 · @zumarideas\n${LINK}`,'copiado, pégalo en tu historia')};
+ $('dShare').onclick=()=>{const t=(S.notes[d]||'').trim();if(!t){toast('escribe primero tu gracias de hoy');$('dNote').focus();return}save();jarBtns();makeGraciasStory(i,left,t)};
  $('dShareF').onclick=()=>makeStory(i,left);
  if(x.paint)setupPaint();
 }
@@ -604,15 +604,46 @@ async function makeStory(i,left){
  cv.toBlob(b=>showStory(b,`frase-dia-${i+1}.png`),'image/png');
  $('storyCopy').onclick=()=>copy(`"${x.f}"\n\nDía ${i+1} de 20 · ${left}\n#20DíasParaCerrarEl2026 · @zumarideas\n${LINK}`,'texto copiado');
 }
+async function makeGraciasStory(i,left,t){
+ const x=DAYS[i],{B,C,Y,K,BG,S}=pal();
+ try{await Promise.all([document.fonts.load(`60px ${HF()}`),document.fonts.load('800 34px Nunito')])}catch(e){}
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const c=cv.getContext('2d'),r=rng(x.d*53+11);
+ c.fillStyle=BG;c.fillRect(0,0,1080,1920);c.strokeStyle=B;c.lineCap='round';c.lineJoin='round';c.textAlign='center';
+ garland(c);
+ c.fillStyle=S;c.font='800 34px Nunito, sans-serif';c.fillText(`día ${i+1} de 20 · ${left}`,540,290);
+ c.fillStyle=B;c.font=`104px ${HF()}`;c.fillText('hoy agradezco…',540,420);
+ [[110,520,24,Y],[975,560,30,null],[95,1500,20,null],[990,1450,26,Y],[150,980,16,K]].forEach(([sx,sy,R1,f])=>star(c,sx,sy,R1,f,r));
+ // papelito grande
+ c.save();c.translate(540,940);c.rotate(-2.5*Math.PI/180);
+ const w=800;let fs=66,lines;do{c.font=`${fs}px ${HF()}`;lines=wrap(c,t,w-110);fs-=2}while(lines.length*fs*1.25>620&&fs>32);
+ const lh=(fs+2)*1.25,h=Math.max(300,lines.length*lh+150);
+ c.fillStyle='rgba(0,0,0,.12)';c.fillRect(-w/2+14,-h/2+16,w,h);
+ c.fillStyle=Y;c.fillRect(-w/2,-h/2,w,h);c.strokeStyle=B;wl(c,[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]],r,true);
+ // cinta
+ c.save();c.rotate(4*Math.PI/180);c.fillStyle=K;c.globalAlpha=.85;c.fillRect(-90,-h/2-30,180,58);c.restore();
+ c.fillStyle=B;const y0=-((lines.length-1)*lh)/2+fs*.35;lines.forEach((l,k)=>c.fillText(l,0,y0+k*lh));
+ c.restore();
+ // mini frasco
+ c.save();c.translate(540,1450);const jp=[[-70,-120],[70,-120],[95,-95],[110,-60],[110,90],[95,115],[-95,115],[-110,90],[-110,-60],[-95,-95],[-70,-120]];
+ c.fillStyle='#ffffffcc';c.beginPath();jp.forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill();c.strokeStyle=B;wl(c,jp,r,false);
+ c.fillStyle=K;c.fillRect(-80,-155,160,36);c.strokeStyle=B;wl(c,[[-80,-155],[80,-155],[80,-119],[-80,-119]],r,true);
+ [[Y,-45,60,-8],[K,40,72,6],['#8fb4ff',-10,30,-3],[C,50,20,9]].forEach(([col,px,py,a])=>{c.save();c.translate(px,py);c.rotate(a*Math.PI/180);c.fillStyle=col;c.fillRect(-42,-16,84,32);c.lineWidth=3;c.strokeStyle=B;c.strokeRect(-42,-16,84,32);c.restore()});
+ c.restore();
+ c.fillStyle=S;c.font=`44px ${HF()}`;c.fillText('cayó un papelito en mi frasco de gracias',540,1650);
+ c.fillStyle=B;c.font=`66px ${HF()}`;c.fillText('@zumarideas',540,1760);
+ c.fillStyle=S;c.font='800 34px Nunito, sans-serif';c.fillText('#20DíasParaCerrarEl2026',540,1825);
+ cv.toBlob(b=>showStory(b,`mis-gracias-dia-${i+1}.png`),'image/png');
+}
 $('storyClose').onclick=()=>{$('story').hidden=true};
 function showStory(b,name){const u=URL.createObjectURL(b);$('storyImg').src=u;$('storyDl').href=u;$('storyDl').download=name;
  const f=new File([b],name,{type:'image/png'});const sh=$('storyShare');
  sh.hidden=!(navigator.canShare&&navigator.canShare({files:[f]}));
+ $('storyTip').textContent=sh.hidden?'Mantén presionada la imagen para guardarla, o tócala en «descargar», y súbela a tu historia.':'Toca «compartir» y elige Instagram para subirla a tu historia.';
  sh.onclick=async()=>{try{await navigator.share({files:[f]})}catch(e){}};
  $('story').hidden=false;$('storyClose').focus()}
 const LINK=location.origin+location.pathname;
 async function makeJarStory(){
- const {B,C,Y,K,G,BG,S}=pal();
+ const {B,C,Y,K,G,BG,S:SC}=pal();
  const L=DAYS.filter(x=>(S.notes[x.d]||'').trim());
  if(!L.length){toast('todavía no hay nada en tu frasco');return}
  try{await Promise.all([document.fonts.load(`60px ${HF()}`),document.fonts.load('800 34px Nunito')])}catch(e){}
@@ -636,7 +667,7 @@ async function makeJarStory(){
   const lh=34,y0=ln.length===1?10:-7;ln.forEach((t,m)=>c.fillText(t,0,y0+m*lh));c.restore()});
  c.strokeStyle=B;c.lineWidth=3;wl(c,[[200,640],[195,1000]],r,false);c.restore();
  c.fillStyle=B;c.font=`66px ${HF()}`;c.fillText('@zumarideas',540,1790);
- c.fillStyle=S;c.font='800 34px Nunito, sans-serif';c.fillText('#20DíasParaCerrarEl2026',540,1850);
+ c.fillStyle=SC;c.font='800 34px Nunito, sans-serif';c.fillText('#20DíasParaCerrarEl2026',540,1850);
  cv.toBlob(b=>showStory(b,'mi-frasco-de-gracias.png'),'image/png');
  $('storyCopy').onclick=()=>copy('Mi frasco de gracias\n\n'+L.map(x=>`${lbl(x)}: ${S.notes[x.d].trim()}`).join('\n')+'\n\n#20DíasParaCerrarEl2026 · @zumarideas\n'+LINK,'texto copiado');
 }
